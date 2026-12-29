@@ -213,7 +213,7 @@ jobs:
     uses: ./.github/workflows/build-appimage.yml
 
   build-musl:
-    name: Build Musl
+    name: build Musl
     runs-on: ubuntu-latest
     container:
       image: alpine:latest
