@@ -66,7 +66,9 @@ jobs:
           VERSION="$(grep -m1 '^version = ' quantum_launcher/Cargo.toml | sed -E 's/version = "([^"]+)"/\1/')"
           export VERSION
           mkdir -p dist
-          quick-sharun "target/${{ matrix.target }}/release/${{ env.BIN_NAME }}" /usr/lib/libSDL3.so* /usr/bin/env
+          cp "target/${{ matrix.target }}/release/${{ env.BIN_NAME }}" ./quantum-launcher
+          chmod 0755 ./quantum-launcher
+          quick-sharun ./quantum-launcher /usr/lib/libSDL3.so* /usr/bin/env
           cc -shared -fPIC -O2 -o ./AppDir/lib/execve-sharun-hack.so assets/appimage/execve-sharun-hack.c -ldl
           echo 'execve-sharun-hack.so' >> ./AppDir/.preload
           echo 'export ANYLINUX_EXECVE_WRAP_PATHS="$DATADIR"' > ./AppDir/bin/execve-wrap-path.hook
