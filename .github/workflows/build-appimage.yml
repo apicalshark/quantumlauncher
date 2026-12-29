@@ -43,6 +43,7 @@ jobs:
       - name: Install dependencies
         run: |
           pacman -Syu --noconfirm sdl3 dbus pkgconf base-devel curl
+          get-debloated-pkgs --add-common --prefer-nano
           curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable --target ${{ matrix.target }}
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
 
