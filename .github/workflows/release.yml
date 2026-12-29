@@ -182,7 +182,7 @@ jobs:
             RESOURCES_DIR="$APP_DIR/Contents/Resources"
             mkdir -p "$MACOS_DIR" "$RESOURCES_DIR" "$DMG_STAGE"
             cp "target/${{ matrix.target }}/$PROFILE/${{ env.BIN_NAME }}" "$MACOS_DIR/${{ env.BIN_NAME }}"
-            cp assets/freedesktop/Info.plist "$APP_DIR/Contents/Info.plist"
+            cp assets/macos/Info.plist "$APP_DIR/Contents/Info.plist"
             VERSION="$(grep -m1 '^version = ' quantum_launcher/Cargo.toml | sed -E 's/version = "([^"]+)"/\1/')"
             /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$APP_DIR/Contents/Info.plist"
             /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $VERSION" "$APP_DIR/Contents/Info.plist"
@@ -213,7 +213,7 @@ jobs:
     uses: ./.github/workflows/build-appimage.yml
 
   build-musl:
-    name: build Musl
+    name: build-musl
     runs-on: ubuntu-latest
     container:
       image: alpine:latest
